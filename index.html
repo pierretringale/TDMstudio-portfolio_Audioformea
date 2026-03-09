@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDM studio &mdash; Portfolio formation professionnelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Source+Sans+3:wght@300;400;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --encre: #1C1C1C;
+    --orange: #C4521A;
+    --fond-chaud: #FBF9F7;
+    --separateur: #EEE8E2;
+    --blanc: #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fond-chaud); color: var(--encre); font-family: 'Source Sans 3', sans-serif; font-weight: 300; min-height: 100vh; }
+
+  header { background: var(--blanc); border-bottom: 3px solid var(--orange); padding: 28px 40px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+  .brand-name { display: flex; align-items: baseline; line-height: 1; }
+  .brand-name .tdm { font-family: 'Spectral', serif; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; font-size: 28px; color: var(--encre); }
+  .brand-name .studio { font-family: 'Spectral', serif; font-weight: 300; font-size: 17px; letter-spacing: 0.22em; text-transform: lowercase; color: var(--orange); margin-left: 4px; }
+  .header-right { text-align: right; }
+  .doc-type { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; margin-bottom: 4px; }
+  .doc-title { font-family: 'Spectral', serif; font-weight: 400; font-size: 15px; color: var(--encre); letter-spacing: 0.02em; }
+
+  .intro { background: var(--blanc); padding: 32px 40px; border-bottom: 1px solid var(--separateur); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .intro-text { font-family: 'Source Sans 3', sans-serif; font-weight: 400; font-size: 15px; color: #555; max-width: 600px; line-height: 1.6; }
+  .intro-text strong { color: var(--encre); font-weight: 600; }
+  .intro-count { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #888; text-transform: uppercase; }
+
+  .nav-tabs { background: var(--blanc); padding: 0 40px; display: flex; border-bottom: 1px solid var(--separateur); overflow-x: auto; }
+  .tab-btn { background: none; border: none; padding: 14px 22px 12px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #888; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+  .tab-btn:hover { color: var(--encre); }
+  .tab-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 40px 40px 80px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--separateur); }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.22em; color: var(--orange); text-transform: uppercase; margin-bottom: 8px; }
+  .section-title { font-family: 'Spectral', serif; font-weight: 400; font-size: 34px; color: #111; letter-spacing: 0.01em; margin-bottom: 8px; }
+  .section-desc { font-family: 'Source Sans 3', sans-serif; font-weight: 400; font-size: 15px; color: #666; line-height: 1.5; }
+
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+
+  .video-card { background: var(--blanc); border: 1px solid var(--separateur); overflow: hidden; cursor: pointer; transition: box-shadow 0.2s, transform 0.2s; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+  .video-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.10); transform: translateY(-2px); }
+
+  .card-thumb { position: relative; width: 100%; padding-top: 56.25%; overflow: hidden; background: var(--encre); }
+  .card-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .video-card:hover .card-thumb img { transform: scale(1.03); }
+  .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(28,28,28,0.35); opacity: 0; transition: opacity 0.2s; }
+  .video-card:hover .play-overlay { opacity: 1; }
+  .play-btn { width: 52px; height: 52px; background: var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .play-btn svg { width: 20px; height: 20px; fill: white; margin-left: 3px; }
+  .card-tag { position: absolute; top: 10px; left: 10px; background: var(--orange); color: white; font-family: 'DM Mono', monospace; font-size: 7px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; }
+  .card-duration { position: absolute; bottom: 8px; right: 8px; background: rgba(28,28,28,0.75); color: white; font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 6px; letter-spacing: 0.04em; }
+  .card-body { padding: 16px 18px 18px; }
+  .card-title { font-family: 'Spectral', serif; font-weight: 400; font-size: 15px; color: var(--encre); line-height: 1.4; margin-bottom: 6px; }
+  .card-meta { font-family: 'Source Sans 3', sans-serif; font-weight: 400; font-size: 13px; color: #777; }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(20,18,16,0.88); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--encre); width: 100%; max-width: 880px; box-shadow: 0 24px 80px rgba(0,0,0,0.5); }
+  .modal-header { padding: 16px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .modal-title { font-family: 'Spectral', serif; font-weight: 300; font-size: 15px; color: rgba(255,255,255,0.85); }
+  .modal-close { background: none; border: none; color: rgba(255,255,255,0.4); cursor: pointer; font-size: 22px; line-height: 1; padding: 4px; transition: color 0.2s; }
+  .modal-close:hover { color: var(--orange); }
+  .modal-video { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
+  .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+  .modal-footer { padding: 12px 20px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+  .modal-tag { background: var(--orange); color: white; font-family: 'DM Mono', monospace; font-size: 7px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; }
+  .modal-link { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.04em; margin-left: auto; transition: color 0.2s; }
+  .modal-link:hover { color: var(--orange); }
+
+  footer { background: var(--encre); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  footer .brand-name .tdm { font-size: 18px; color: white; }
+  footer .brand-name .studio { font-size: 11px; }
+  .footer-contact { font-family: 'Source Sans 3', sans-serif; font-weight: 300; font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+  .footer-contact a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-contact a:hover { color: var(--orange); }
+  .footer-tel { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.04em; }
+  .footer-note { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: rgba(255,255,255,0.25); text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    header, .intro, .nav-tabs, main, footer { padding-left: 20px; padding-right: 20px; }
+    .video-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-name">
+    <span class="tdm">TDM</span><span class="studio">studio</span>
+  </div>
+  <div class="header-right">
+    <div class="doc-type">Portfolio</div>
+    <div class="doc-title">Formations Professionnelles Vid&eacute;o &mdash; Extraits &amp; teasers</div>
+  </div>
+</header>
+
+<div class="intro">
+  <div class="intro-text">
+    S&eacute;lection de productions <strong>TDM studio</strong> pour Audioform&eacute;a. Chaque extrait illustre un format ou une mise en sc&egrave;ne sp&eacute;cifique &mdash; face cam&eacute;ra, interview, table ronde, tutoriel proc&eacute;dural.
+  </div>
+  <div class="intro-count">10 extraits &middot; 5 formats</div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('all',this)">Tout voir</button>
+  <button class="tab-btn" onclick="showSection('teasers',this)">Teasers &amp; trailers</button>
+  <button class="tab-btn" onclick="showSection('face-camera',this)">Face cam&eacute;ra</button>
+  <button class="tab-btn" onclick="showSection('interview',this)">Interview</button>
+  <button class="tab-btn" onclick="showSection('table-ronde',this)">Tables rondes</button>
+  <button class="tab-btn" onclick="showSection('procedural',this)">Tuto &amp; proc&eacute;dural</button>
+</div>
+
+<main>
+
+  <section class="section active" id="all">
+    <div class="section-header">
+      <div class="section-label">Vue d&apos;ensemble</div>
+      <div class="section-title">Toutes les productions</div>
+      <div class="section-desc">L&apos;ensemble des extraits class&eacute;s par format</div>
+    </div>
+    <div class="video-grid" id="grid-all"></div>
+  </section>
+
+  <section class="section" id="teasers">
+    <div class="section-header">
+      <div class="section-label">Format 01</div>
+      <div class="section-title">Teasers &amp; trailers</div>
+      <div class="section-desc">Extraits promotionnels de formations compl&egrave;tes &mdash; montage dynamique, musique, motion design.</div>
+    </div>
+    <div class="video-grid" id="grid-teasers"></div>
+  </section>
+
+  <section class="section" id="face-camera">
+    <div class="section-header">
+      <div class="section-label">Format 02</div>
+      <div class="section-title">Face cam&eacute;ra</div>
+      <div class="section-desc">Formateur en prise directe &mdash; avec et sans prompteur.</div>
+    </div>
+    <div class="video-grid" id="grid-face-camera"></div>
+  </section>
+
+  <section class="section" id="interview">
+    <div class="section-header">
+      <div class="section-label">Format 03</div>
+      <div class="section-title">Interview</div>
+      <div class="section-desc">Format entretien &mdash; &eacute;change vivant, lumi&egrave;re construite.</div>
+    </div>
+    <div class="video-grid" id="grid-interview"></div>
+  </section>
+
+  <section class="section" id="table-ronde">
+    <div class="section-header">
+      <div class="section-label">Format 04</div>
+      <div class="section-title">Tables rondes</div>
+      <div class="section-desc">Plusieurs intervenants &mdash; coordination multi-cam&eacute;ras, dynamique de groupe, captation live.</div>
+    </div>
+    <div class="video-grid" id="grid-table-ronde"></div>
+  </section>
+
+  <section class="section" id="procedural">
+    <div class="section-header">
+      <div class="section-label">Format 05</div>
+      <div class="section-title">Tuto &amp; proc&eacute;dural</div>
+      <div class="section-desc">D&eacute;monstrations de gestes techniques &mdash; vues subjectives, surcadrage, insert mains.</div>
+    </div>
+    <div class="video-grid" id="grid-procedural"></div>
+  </section>
+
+</main>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModalDirect()">&#x2715;</button>
+    </div>
+    <div class="modal-video">
+      <iframe id="modal-iframe" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="modal-footer">
+      <span class="modal-tag" id="modal-tag"></span>
+      <a class="modal-link" id="modal-vimeo-link" href="#" target="_blank">&#x2197; Ouvrir sur Vimeo</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:flex-start;gap:28px;flex-wrap:wrap;">
+    <div class="brand-name">
+      <span class="tdm">TDM</span><span class="studio">studio</span>
+    </div>
+    <div class="footer-contact">
+      Pierre Tringale<br>
+      <a href="mailto:pierretringale@gmail.com">pierretringale@gmail.com</a><br>
+      <a href="tel:+33663266758" class="footer-tel">06 63 26 67 58</a>
+    </div>
+  </div>
+  <div class="footer-note">Production vid&eacute;o &middot; Formation professionnelle</div>
+</footer>
+
+<script>
+var videos = [
+  { id:"976574074",  title:"TRODs \u2014 Angines, cystites & d\u00e9livrance d\u2019antibiotiques", subtitle:"Face cam\u00e9ra \u2014 pharmacie clinique",             tag:"Face cam\u00e9ra", category:"face-camera",  duration:"3\u201914", thumb:"https://i.vimeocdn.com/video/1891149352-5b275dcbb47a7d4f31053407e23afdfff5e886798252d2407a3d4ef5f069471c-d_295x166" },
+  { id:"1004534039", title:"Exp\u00e9rience Patient \u2014 Num\u00e9rique en sant\u00e9",            subtitle:"Extrait \u2014 face cam\u00e9ra",                         tag:"Face cam\u00e9ra", category:"face-camera",  duration:"1\u201950", thumb:"https://i.vimeocdn.com/video/1921086568-50f8fdb388a758025d363658c6dd9853f2990ff16839d78167d52f2ebf853af3-d_295x166" },
+  { id:"926229291",  title:"Urgences Vitales",                                                      subtitle:"Teaser \u2014 Formation aux gestes d\u2019urgences",     tag:"Teaser",          category:"teasers",      duration:"2\u201929", thumb:"https://i.vimeocdn.com/video/1820336210-f7cbacc75458ae71c0fb5dbf425c19bf633ab7d05d452cfe16c0b3f8f3f7b80c-d_295x166" },
+  { id:"861158475",  title:"Micronutrition",                                                        subtitle:"Teaser \u2014 Formation Pharmaciens d\u2019officines",   tag:"Teaser",          category:"teasers",      duration:"2\u201941", thumb:"https://i.vimeocdn.com/video/1719590662-88fe8ecef493598a0ab69f19b94720a67f381a55878f7e0a4af9e3ae7112c41b-d_295x166" },
+  { id:"1091187818", title:"Troubles du sommeil",                                                   subtitle:"Teaser \u2014 Formation m\u00e9decins g\u00e9n\u00e9ralistes", tag:"Teaser",     category:"teasers",      duration:"1\u201952", thumb:"https://i.vimeocdn.com/video/2023957400-1e74c2fc8c24624f17fae5d9891e4111136bbc847112e7a47384a843b67d5763-d_295x166" },
+  { id:"732115141",  title:"Introduction au TSA \u2014 Dr Jeune",                                  subtitle:"Extrait \u2014 face cam\u00e9ra",                         tag:"Face cam\u00e9ra", category:"face-camera",  duration:"2\u201902", thumb:"https://i.vimeocdn.com/video/1473351522-ff4e5681d39245c6e21b57fa01e47d69842380d6b97797d73dae42df03df48ab-d_295x166" },
+  { id:"1054185132", title:"Pr\u00e9vention de l\u2019\u00e9puisement professionnel",              subtitle:"Extrait \u2014 interview",                               tag:"Interview",        category:"interview",    duration:"2\u201931", thumb:"https://i.vimeocdn.com/video/1979499887-9b5d1d5d11cdf737e3f39d4b4854909e8a8585d26ce698f991479a2ff8e5dffc-d_295x166" },
+  { id:"1019786014", title:"Entorse de cheville \u2014 Prise en charge",                           subtitle:"Extrait tuto \u2014 vue proc\u00e9durale",               tag:"Proc\u00e9dural", category:"procedural",   duration:"1\u201912", thumb:"https://i.vimeocdn.com/video/1938230681-9a412891fbeb4e01089341c722383d21b786e96f026ffd84561bd7a056cd450e-d_295x166" },
+  { id:"909113866",  title:"Abords Vasculaires \u2014 Extrait technique",                          subtitle:"D\u00e9monstration de geste \u2014 insert mains",        tag:"Proc\u00e9dural", category:"procedural",   duration:"2\u201917", thumb:"https://i.vimeocdn.com/video/1792452227-1ed37c36d59eb268fb3d63ba001e1a316ad469424a69a2dfbfe037af50996b35-d_295x166" },
+  { id:"1029681214", title:"Urgences p\u00e9diatriques",                                           subtitle:"Table ronde \u2014 plusieurs intervenants",              tag:"Table ronde",     category:"table-ronde",  duration:"1\u201934", thumb:"https://i.vimeocdn.com/video/1950065046-7efa3b01404b39fced7b34738f35fdb1fb89876a314f251b4a9f29f0738f307b-d_295x166" }
+];
+
+function makeCard(v) {
+  var d = document.createElement('div');
+  d.className = 'video-card';
+  d.onclick = function(){ openModal(v); };
+  d.innerHTML =
+    '<div class="card-thumb">'+
+      '<img src="'+v.thumb+'" alt="" loading="lazy">'+
+      '<div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>'+
+      '<span class="card-tag">'+v.tag+'</span>'+
+      '<span class="card-duration">'+v.duration+'</span>'+
+    '</div>'+
+    '<div class="card-body">'+
+      '<div class="card-title">'+v.title+'</div>'+
+      '<div class="card-meta">'+v.subtitle+'</div>'+
+    '</div>';
+  return d;
+}
+
+function buildGrids() {
+  var allGrid = document.getElementById('grid-all');
+  for (var i=0; i<videos.length; i++) allGrid.appendChild(makeCard(videos[i]));
+  var cats = ['teasers','face-camera','interview','table-ronde','procedural'];
+  for (var c=0; c<cats.length; c++) {
+    var g = document.getElementById('grid-'+cats[c]);
+    if (!g) continue;
+    for (var j=0; j<videos.length; j++) {
+      if (videos[j].category === cats[c]) g.appendChild(makeCard(videos[j]));
+    }
+  }
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function openModal(v) {
+  document.getElementById('modal-title').textContent = v.title;
+  document.getElementById('modal-tag').textContent = v.tag;
+  document.getElementById('modal-vimeo-link').href = 'https://vimeo.com/'+v.id;
+  document.getElementById('modal-iframe').src = 'https://player.vimeo.com/video/'+v.id+'?autoplay=1&color=C4521A&title=0&byline=0&portrait=0';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) { if (e.target===document.getElementById('modal')) closeModalDirect(); }
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-iframe').src = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModalDirect(); });
+
+buildGrids();
+</script>
+</body>
+</html>
